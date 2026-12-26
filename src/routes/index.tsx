@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { BookOpen, Check, CodeXml, Copy, Pause, PenTool, Play } from "lucide-react";
+import { ArrowUpRight, BookOpen, Check, CodeXml, Copy, Pause, PenTool, Play } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { CursorEffects } from "@/components/motion/cursor-effects";
 import { HeroArt } from "@/components/motion/hero-art";
 import { useActiveSection, useMotionToggle, useScroll } from "@/components/motion/hooks";
 import { NearText } from "@/components/motion/near-text";
+import { PixelPortrait } from "@/components/motion/pixel-portrait";
 import { ProjectArt } from "@/components/motion/project-art";
 import { Reveal } from "@/components/motion/reveal";
 import { ScrollRail } from "@/components/motion/scroll-rail";
@@ -184,9 +185,16 @@ function Index() {
                 </a>
               </div>
             </div>
-            <div className="mx-auto w-full max-w-xs md:mr-0">
-              <HeroArt interactive={motion === "playing"} />
-            </div>
+            <figure
+              className="rise ink mx-auto w-full max-w-xs rotate-2 overflow-hidden rounded-2xl bg-background p-3 shadow-xl transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] md:mr-0"
+              style={delayStyle(300)}
+            >
+              <PixelPortrait label={`Chân dung pixel của ${profile.name}`} />
+              <figcaption className="flex items-center justify-between gap-3 px-1 pb-1 pt-3 text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                <span>{profile.name}</span>
+                <span className="text-primary">{profile.location}</span>
+              </figcaption>
+            </figure>
           </div>
         </div>
 
@@ -214,11 +222,16 @@ function Index() {
 
         <div className="mx-auto max-w-5xl px-6 md:px-10">
           <Section id="gioi-thieu" number="01" label="Giới thiệu">
-            <Reveal>
-              <p className="max-w-3xl font-display text-3xl leading-snug md:text-4xl">
-                <NearText text={profile.about} by="word" />
-              </p>
-            </Reveal>
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+              <Reveal>
+                <p className="font-display text-3xl leading-snug md:text-4xl">
+                  <NearText text={profile.about} by="word" />
+                </p>
+              </Reveal>
+              <div className="mx-auto w-full max-w-xs">
+                <HeroArt interactive={motion === "playing"} />
+              </div>
+            </div>
             <div className="mt-14 grid gap-4 md:grid-cols-3">
               {profile.pillars.map((pillar, index) => {
                 const Icon = pillarIcons[index] ?? BookOpen;
@@ -350,6 +363,17 @@ function Index() {
                       <a data-magnetic href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
                     </Button>
                     <CopyEmail email={profile.contact.email} />
+                    <Button
+                      asChild
+                      size="lg"
+                      variant="ghost"
+                      className="hover:bg-primary-foreground/10 hover:text-primary-foreground"
+                    >
+                      <a data-magnetic href={profile.contact.github} target="_blank" rel="noreferrer">
+                        GitHub
+                        <ArrowUpRight aria-hidden="true" />
+                      </a>
+                    </Button>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,7 @@
 // Nội dung của trang profile: sửa tại đây, giao diện đọc từ đối tượng này.
 export const profile = {
   name: "Nguyên",
+  location: "Việt Nam",
   headline: "Học tập · Designer · Vibecoding",
   status: "Đang tìm cơ hội việc làm",
   intro:
@@ -27,11 +28,11 @@ export const profile = {
   ],
   projects: [
     {
-      title: "Sổ tay học tập",
-      kind: "Vibecoding",
-      summary: "Trang web ghi chú và lên lịch ôn bài, dựng bằng vibecoding.",
-      tags: ["Ý tưởng", "Giao diện", "AI"],
-      art: "notebook" as const,
+      title: "DSVN",
+      kind: "Lập trình",
+      summary: "Script cho game Blox Fruits (Roblox), mình làm cùng một người bạn.",
+      tags: ["Roblox", "Script", "Làm cùng bạn"],
+      art: "script" as const,
     },
     {
       title: "Bộ poster câu lạc bộ",
@@ -44,5 +45,6 @@ export const profile = {
   contact: {
     invite: "Đội của bạn đang cần người? Mình rất muốn được trò chuyện.",
     email: "fsafas215@gmail.com",
+    github: "https://github.com/taucantat",
   },
 };

@@ -9,5 +9,7 @@
 - [x] Thay email liên hệ thật
 - [x] Màn chờ khi mở trang
 - [x] Làm trang nổi bật hơn: cam đỏ, tên khổ lớn, khu dự án nền tối
-- [ ] Thêm ảnh chân dung (chờ Nguyên trả lời)
+- [x] Thêm chân dung pixel (vẽ lại từ tranh trên GitHub của Nguyên)
+- [x] Gắn link GitHub
+- [x] Đưa dự án DSVN vào mục Dự án
 - [ ] Thay dự án, kỹ năng và quy trình mẫu bằng thông tin thật (chờ Nguyên gửi)

@@ -273,6 +273,21 @@
 .marquee {
   animation: marquee 45s linear infinite;
 }
+.scan {
+  animation: fade 0.35s ease both;
+}
+.eye-blink {
+  opacity: 0;
+  animation: eye-blink 4.5s steps(1) infinite;
+}
+@keyframes eye-blink {
+  94% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0;
+  }
+}
 .marquee-reverse {
   animation-direction: reverse;
 }
@@ -541,6 +556,7 @@
   .art-in,
   .draw,
   .pop-in,
+  .scan,
   [data-motion="auto"] .loop {
     animation: none;
   }
