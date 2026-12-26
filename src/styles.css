@@ -159,6 +159,33 @@
     }
   }
 
+  /* Thanh cuộn của trình duyệt: mảnh, bo tròn, màu rêu. */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--background);
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--background);
+    border-radius: 999px;
+    background: linear-gradient(
+      var(--primary),
+      color-mix(in oklab, var(--primary) 50%, var(--border))
+    );
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background: var(--primary);
+  }
+  @supports not selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: var(--primary) var(--background);
+      scrollbar-width: thin;
+    }
+  }
+
   body {
     font-family: var(--font-sans);
     background-color: var(--color-background);
@@ -386,7 +413,128 @@
   }
 }
 
+/* Thanh điều hướng */
+.nav-shell {
+  animation: nav-drop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  transition:
+    max-width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    height 0.5s ease,
+    margin 0.5s ease,
+    padding 0.5s ease,
+    background-color 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+.nav-pill {
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
+    width 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
+    opacity 0.25s ease;
+}
+.roll {
+  display: block;
+  height: 1.5rem;
+  overflow: hidden;
+  line-height: 1.5rem;
+}
+.roll-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.roll-trigger:hover .roll-inner,
+.roll-trigger:focus-visible .roll-inner {
+  transform: translateY(-1.5rem);
+}
+.wave-letter {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.34, 1.8, 0.5, 1), color 0.3s ease;
+}
+.wave:hover .wave-letter,
+.wave:focus-visible .wave-letter {
+  color: var(--primary);
+  transform: translateY(-4px);
+}
+.burger span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 1.5px;
+  background: var(--foreground);
+  transition: transform 0.35s cubic-bezier(0.6, 0, 0.2, 1);
+}
+.burger span:first-child {
+  transform: translate(-50%, -4px);
+}
+.burger span:last-child {
+  transform: translate(-50%, 3px);
+}
+.burger[aria-expanded="true"] span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.burger[aria-expanded="true"] span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+.menu-panel {
+  animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Tiến độ cuộn */
+.top-progress {
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--primary) 30%, transparent),
+    var(--primary)
+  );
+  box-shadow: 0 0 10px color-mix(in oklab, var(--primary) 60%, transparent);
+}
+.rail-fill {
+  transform: scaleY(var(--progress, 0));
+  transform-origin: top;
+}
+.rail-marker {
+  top: calc(var(--progress, 0) * 100%);
+  translate: 0 -50%;
+  transition: top 0.15s ease-out;
+}
+.spin-shape-fast {
+  animation: spin 5s linear infinite;
+}
+.ring-fill {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--progress, 0));
+}
+.to-top {
+  transition:
+    opacity 0.4s ease,
+    translate 0.4s ease,
+    visibility 0.4s;
+}
+
+@keyframes nav-drop {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .nav-shell,
+  .menu-panel {
+    animation: none;
+  }
+  .nav-shell,
+  .nav-pill,
+  .roll-inner,
+  .wave-letter,
+  .burger span,
+  .rail-marker,
+  .to-top {
+    transition: none;
+  }
   .letter,
   .rise,
   .art-in,

@@ -1,11 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUp, BookOpen, Check, CodeXml, Copy, Pause, PenTool, Play } from "lucide-react";
+import { BookOpen, Check, CodeXml, Copy, Pause, PenTool, Play } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 
 import { HeroArt } from "@/components/motion/hero-art";
-import { useActiveSection, useMotionToggle, useScrollProgress } from "@/components/motion/hooks";
+import { useActiveSection, useMotionToggle, useScroll } from "@/components/motion/hooks";
 import { ProjectArt } from "@/components/motion/project-art";
 import { Reveal } from "@/components/motion/reveal";
+import { ScrollRail } from "@/components/motion/scroll-rail";
+import { SiteNav } from "@/components/motion/site-nav";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
@@ -36,7 +38,8 @@ const navLinks = [
   { id: "quy-trinh", label: "Quy trình" },
   { id: "du-an", label: "Dự án" },
 ];
-const sectionIds = navLinks.map((link) => link.id);
+const stops = [...navLinks, { id: "lien-he", label: "Liên hệ" }];
+const sectionIds = stops.map((stop) => stop.id);
 const pillarIcons = [BookOpen, PenTool, CodeXml];
 
 const delayStyle = (ms: number) => ({ animationDelay: `${ms}ms` }) as CSSProperties;
@@ -56,7 +59,7 @@ function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-16 border-t py-16 first:border-t-0 md:py-28"
+      className="scroll-mt-20 border-t py-16 first:border-t-0 md:py-28"
     >
       <Reveal className="mb-10 flex items-baseline gap-4 md:mb-14">
         <span aria-hidden="true" className="font-display text-lg italic text-primary">
@@ -104,43 +107,15 @@ function CopyEmail({ email }: { email: string }) {
 
 function Index() {
   const { motion, toggle } = useMotionToggle();
-  const progressRef = useScrollProgress();
+  const { percent, scrolled, marks } = useScroll(sectionIds);
   const active = useActiveSection(sectionIds);
   const letters = Array.from(profile.name.normalize("NFC"));
   const marqueeItems = [...profile.skills, ...profile.skills];
 
   return (
     <div data-motion={motion} className="overflow-x-clip">
-      <header className="sticky top-0 z-20 border-b border-border/60 bg-background/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-4 md:px-10">
-          <a href="#dau-trang" className="font-display text-2xl font-semibold">
-            {profile.name}
-          </a>
-          <nav aria-label="Điều hướng chính" className="flex items-center gap-8 text-sm">
-            {navLinks.map((link) => (
-              <a
-                key={link.id}
-                href={`#${link.id}`}
-                aria-current={active === link.id ? "location" : undefined}
-                className={cn(
-                  "nav-link hidden text-muted-foreground transition-colors hover:text-foreground md:block",
-                  active === link.id && "text-foreground",
-                )}
-              >
-                {link.label}
-              </a>
-            ))}
-            <a href="#lien-he" className="nav-link font-medium text-primary">
-              Liên hệ
-            </a>
-          </nav>
-        </div>
-        <div
-          ref={progressRef}
-          aria-hidden="true"
-          className="absolute -bottom-px left-0 h-0.5 w-full origin-left scale-x-0 bg-primary"
-        />
-      </header>
+      <SiteNav name={profile.name} links={navLinks} active={active} scrolled={scrolled} />
+      <ScrollRail stops={stops} marks={marks} active={active} percent={percent} />
 
       <main id="dau-trang">
         <div className="mx-auto grid max-w-5xl items-center gap-14 px-6 py-14 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:px-10 md:py-20">
@@ -352,15 +327,8 @@ function Index() {
             </Reveal>
           </section>
 
-          <footer className="flex items-center justify-between gap-4 border-t pb-20 pt-8 text-xs text-muted-foreground">
+          <footer className="border-t pb-20 pt-8 text-xs text-muted-foreground">
             <span>© 2026 {profile.name}</span>
-            <a href="#dau-trang" className="group flex items-center gap-2 hover:text-foreground">
-              Lên đầu trang
-              <ArrowUp
-                aria-hidden="true"
-                className="size-4 transition-transform group-hover:-translate-y-1"
-              />
-            </a>
           </footer>
         </div>
       </main>
