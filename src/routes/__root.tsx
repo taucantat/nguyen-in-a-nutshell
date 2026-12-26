@@ -81,14 +81,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Nguyên — Profile cá nhân" },
+      { title: "Nguyên — Designer & Vibecoder" },
       { name: "description", content: "Giới thiệu bản thân, kỹ năng, dự án và thông tin liên hệ." },
-      { property: "og:title", content: "Nguyên — Profile cá nhân" },
+      { property: "og:title", content: "Nguyên — Designer & Vibecoder" },
       { property: "og:description", content: "Giới thiệu bản thân, kỹ năng, dự án và thông tin liên hệ." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500&family=EB+Garamond:wght@400;500;600&display=swap",
+      },
       {
         rel: "stylesheet",
         href: appCss,

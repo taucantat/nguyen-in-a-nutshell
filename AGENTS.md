@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Content
+
+- Profile text, skills, projects and contact details live in `src/lib/profile.ts`; pages read from it, so personal info changes in one place.
