@@ -159,31 +159,12 @@
     }
   }
 
-  /* Thanh cuộn của trình duyệt: mảnh, bo tròn, màu rêu. */
+  /* Ẩn thanh cuộn ngoài cùng của trình duyệt; vẫn cuộn được bình thường. */
+  html {
+    scrollbar-width: none;
+  }
   ::-webkit-scrollbar {
-    width: 12px;
-    height: 12px;
-  }
-  ::-webkit-scrollbar-track {
-    background: var(--background);
-  }
-  ::-webkit-scrollbar-thumb {
-    border: 3px solid var(--background);
-    border-radius: 999px;
-    background: linear-gradient(
-      var(--primary),
-      color-mix(in oklab, var(--primary) 50%, var(--border))
-    );
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    border-width: 2px;
-    background: var(--primary);
-  }
-  @supports not selector(::-webkit-scrollbar) {
-    html {
-      scrollbar-color: var(--primary) var(--background);
-      scrollbar-width: thin;
-    }
+    display: none;
   }
 
   body {
