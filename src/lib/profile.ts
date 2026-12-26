@@ -2,20 +2,42 @@
 export const profile = {
   name: "Nguyên",
   headline: "Học tập · Designer · Vibecoding",
-  intro: "Đang học, thiết kế và dựng sản phẩm cùng AI. Mình đang tìm cơ hội để được làm việc cùng bạn.",
+  status: "Đang tìm cơ hội việc làm",
+  intro:
+    "Đang học, thiết kế và dựng sản phẩm cùng AI. Mình đang tìm cơ hội để được làm việc cùng bạn.",
   about:
     "Mình là Nguyên, đang học và theo đuổi thiết kế cùng vibecoding: biến ý tưởng thành sản phẩm chạy được bằng cách làm việc với AI.",
-  skills: ["Thiết kế giao diện", "Thiết kế đồ hoạ", "Vibecoding cùng AI", "Tự học và nghiên cứu"],
+  pillars: [
+    { title: "Học tập", detail: "Tò mò, ghi chép cẩn thận và học bằng cách làm thử." },
+    { title: "Thiết kế", detail: "Ưu tiên bố cục rõ ràng, chữ dễ đọc và khoảng thở." },
+    { title: "Vibecoding", detail: "Mô tả ý tưởng cho AI, thử nhanh rồi chỉnh đến khi ổn." },
+  ],
+  skills: [
+    { title: "Thiết kế giao diện", detail: "Bố cục, hệ màu, kiểu chữ cho web và điện thoại." },
+    { title: "Thiết kế đồ hoạ", detail: "Poster, ấn phẩm sự kiện, hình ảnh mạng xã hội." },
+    { title: "Vibecoding cùng AI", detail: "Dựng trang web và bản mẫu chạy được từ ý tưởng." },
+    { title: "Tự học và nghiên cứu", detail: "Tìm tài liệu, tổng hợp và áp dụng nhanh." },
+  ],
+  process: [
+    { title: "Lắng nghe", detail: "Hiểu mục tiêu, người dùng và điều cần giải quyết." },
+    { title: "Phác thảo", detail: "Vẽ nhanh vài hướng để chọn đường đi phù hợp." },
+    { title: "Thiết kế", detail: "Hoàn thiện màu sắc, chữ và từng chi tiết nhỏ." },
+    { title: "Dựng & chỉnh", detail: "Vibecoding thành bản chạy thật, nhận góp ý và sửa." },
+  ],
   projects: [
     {
       title: "Sổ tay học tập",
       kind: "Vibecoding",
       summary: "Trang web ghi chú và lên lịch ôn bài, dựng bằng vibecoding.",
+      tags: ["Ý tưởng", "Giao diện", "AI"],
+      art: "notebook" as const,
     },
     {
       title: "Bộ poster câu lạc bộ",
       kind: "Thiết kế",
       summary: "Thiết kế bộ ấn phẩm đồng bộ cho một sự kiện của sinh viên.",
+      tags: ["Poster", "Kiểu chữ", "Nhận diện"],
+      art: "poster" as const,
     },
   ],
   contact: {

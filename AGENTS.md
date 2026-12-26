@@ -32,3 +32,7 @@ use the editor.
 ## Content
 
 - Profile text, skills, projects and contact details live in `src/lib/profile.ts`; pages read from it, so personal info changes in one place.
+
+## Motion
+
+- Animations are CSS keyframes in `src/styles.css` plus `src/components/motion/`, with no animation library; looping ones carry `.loop` so the pause button and reduced-motion setting control them.
