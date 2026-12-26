@@ -5,8 +5,9 @@ export const profile = {
   status: "Đang tìm cơ hội việc làm",
   intro:
     "Đang học, thiết kế và dựng sản phẩm cùng AI. Mình đang tìm cơ hội để được làm việc cùng bạn.",
+  // Bio tạm do trợ lý soạn tay (AI Gateway chưa chạy được vì thiếu credit).
   about:
-    "Mình là Nguyên, đang học và theo đuổi thiết kế cùng vibecoding: biến ý tưởng thành sản phẩm chạy được bằng cách làm việc với AI.",
+    "Mình là Nguyên, thích học qua thực hành. Mình theo đuổi thiết kế và vibecoding: phác ý tưởng, trau chuốt giao diện rồi cùng AI biến chúng thành sản phẩm chạy được. Mình đang tìm một đội ngũ để học hỏi và đóng góp.",
   pillars: [
     { title: "Học tập", detail: "Tò mò, ghi chép cẩn thận và học bằng cách làm thử." },
     { title: "Thiết kế", detail: "Ưu tiên bố cục rõ ràng, chữ dễ đọc và khoảng thở." },

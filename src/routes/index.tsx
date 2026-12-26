@@ -2,8 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { BookOpen, Check, CodeXml, Copy, Pause, PenTool, Play } from "lucide-react";
 import { useState, type CSSProperties, type ReactNode } from "react";
 
+import { CursorEffects } from "@/components/motion/cursor-effects";
 import { HeroArt } from "@/components/motion/hero-art";
 import { useActiveSection, useMotionToggle, useScroll } from "@/components/motion/hooks";
+import { NearText } from "@/components/motion/near-text";
 import { ProjectArt } from "@/components/motion/project-art";
 import { Reveal } from "@/components/motion/reveal";
 import { ScrollRail } from "@/components/motion/scroll-rail";
@@ -93,6 +95,7 @@ function CopyEmail({ email }: { email: string }) {
 
   return (
     <Button
+      data-magnetic
       type="button"
       size="lg"
       variant="ghost"
@@ -114,6 +117,7 @@ function Index() {
 
   return (
     <div data-motion={motion} className="overflow-x-clip">
+      <CursorEffects enabled={motion === "playing"} />
       <SiteNav name={profile.name} links={navLinks} active={active} scrolled={scrolled} />
       <ScrollRail stops={stops} marks={marks} active={active} percent={percent} />
 
@@ -134,37 +138,40 @@ function Index() {
               className="rise mt-8 text-xs font-medium uppercase tracking-[0.25em] text-primary"
               style={delayStyle(120)}
             >
-              {profile.headline}
+              <NearText text={profile.headline} by="word" />
             </p>
             <h1
               aria-label={profile.name}
               className="mt-4 whitespace-nowrap font-display text-8xl font-medium leading-none tracking-tight lg:text-[9rem]"
             >
-              {letters.map((letter, index) => (
-                <span
-                  key={index}
-                  aria-hidden="true"
-                  className="letter"
-                  style={delayStyle(200 + index * 80)}
-                >
-                  {letter}
+              <span data-near-group>
+                {letters.map((letter, index) => (
+                  <span
+                    key={index}
+                    aria-hidden="true"
+                    data-near
+                    className="letter near near-big"
+                    style={delayStyle(200 + index * 80)}
+                  >
+                    {letter}
+                  </span>
+                ))}
+                <span aria-hidden="true" className="letter text-primary" style={delayStyle(800)}>
+                  .
                 </span>
-              ))}
-              <span aria-hidden="true" className="letter text-primary" style={delayStyle(800)}>
-                .
               </span>
             </h1>
             <p
               className="rise mt-8 max-w-md text-lg font-light leading-relaxed text-muted-foreground"
               style={delayStyle(600)}
             >
-              {profile.intro}
+              <NearText text={profile.intro} by="word" />
             </p>
             <div className="rise mt-8 flex flex-wrap items-center gap-6" style={delayStyle(750)}>
               <Button asChild size="lg" className="shine">
-                <a href="#lien-he">Tuyển dụng mình</a>
+                <a data-magnetic href="#lien-he">Tuyển dụng mình</a>
               </Button>
-              <a href="#du-an" className="nav-link text-sm font-medium">
+              <a data-magnetic href="#du-an" className="nav-link text-sm font-medium">
                 Xem dự án
               </a>
             </div>
@@ -193,7 +200,7 @@ function Index() {
           <Section id="gioi-thieu" number="01" label="Giới thiệu">
             <Reveal>
               <p className="max-w-3xl font-display text-3xl leading-snug md:text-4xl">
-                {profile.about}
+                <NearText text={profile.about} by="word" />
               </p>
             </Reveal>
             <div className="mt-14 grid gap-4 md:grid-cols-3">
@@ -207,7 +214,9 @@ function Index() {
                         className="size-6 text-primary transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
                         strokeWidth={1.5}
                       />
-                      <h3 className="mt-8 font-display text-2xl">{pillar.title}</h3>
+                      <h3 className="mt-8 font-display text-2xl">
+                        <NearText text={pillar.title} />
+                      </h3>
                       <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground">
                         {pillar.detail}
                       </p>
@@ -228,7 +237,7 @@ function Index() {
                         0{index + 1}
                       </span>
                       <h3 className="font-display text-2xl transition-transform duration-500 group-hover:translate-x-2 md:text-3xl">
-                        {skill.title}
+                        <NearText text={skill.title} />
                       </h3>
                       <p className="col-start-2 mt-2 text-sm font-light leading-relaxed text-muted-foreground md:col-start-3 md:mt-0">
                         {skill.detail}
@@ -251,7 +260,9 @@ function Index() {
                       </span>
                       <span className="step-line h-px flex-1 bg-primary/40" />
                     </div>
-                    <h3 className="mt-5 font-display text-2xl">{step.title}</h3>
+                    <h3 className="mt-5 font-display text-2xl">
+                      <NearText text={step.title} />
+                    </h3>
                     <p className="mt-2 text-sm font-light leading-relaxed text-muted-foreground">
                       {step.detail}
                     </p>
@@ -272,7 +283,9 @@ function Index() {
                     <p className="mt-6 text-xs uppercase tracking-[0.2em] text-primary">
                       {project.kind}
                     </p>
-                    <h3 className="mt-3 font-display text-4xl font-medium">{project.title}</h3>
+                    <h3 className="mt-3 font-display text-4xl font-medium">
+                      <NearText text={project.title} />
+                    </h3>
                     <p className="mt-3 font-light leading-relaxed text-muted-foreground">
                       {project.summary}
                     </p>
@@ -314,11 +327,11 @@ function Index() {
                     Tuyển dụng
                   </h2>
                   <p className="mt-6 max-w-xl text-balance font-display text-4xl leading-tight md:text-5xl">
-                    {profile.contact.invite}
+                    <NearText text={profile.contact.invite} />
                   </p>
                   <div className="mt-10 flex flex-wrap items-center gap-3">
                     <Button asChild size="lg" variant="secondary" className="shine">
-                      <a href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
+                      <a data-magnetic href={`mailto:${profile.contact.email}`}>{profile.contact.email}</a>
                     </Button>
                     <CopyEmail email={profile.contact.email} />
                   </div>
@@ -334,6 +347,7 @@ function Index() {
       </main>
 
       <Button
+        data-magnetic
         type="button"
         size="icon"
         variant="outline"

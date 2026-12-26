@@ -72,6 +72,7 @@ export function SiteNav({
         )}
       >
         <a
+          data-magnetic
           href="#dau-trang"
           aria-label={name}
           className="wave rise whitespace-nowrap font-display text-2xl font-semibold"
@@ -113,6 +114,7 @@ export function SiteNav({
                 style={delayStyle(120 + index * 80)}
               >
                 <a
+                  data-magnetic
                   href={`#${link.id}`}
                   aria-current={active === link.id ? "location" : undefined}
                   onPointerEnter={() => setHovered(link.id)}
@@ -130,6 +132,7 @@ export function SiteNav({
           </ul>
 
           <a
+            data-magnetic
             href="#lien-he"
             className="roll-trigger shine rise group flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-medium text-primary-foreground"
             style={delayStyle(460)}

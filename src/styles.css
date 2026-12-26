@@ -550,3 +550,86 @@
     transition: none;
   }
 }
+
+/* Con trỏ riêng (chỉ với chuột) và hiệu ứng khi chuột tới gần */
+@media (pointer: fine) {
+  html,
+  body {
+    cursor:
+      url("/cursor.svg") 5 3,
+      auto;
+  }
+  a,
+  button,
+  a *,
+  button * {
+    cursor:
+      url("/cursor-pointer.svg") 16 16,
+      pointer;
+  }
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.cursor-ring[data-visible="true"] {
+  opacity: 1;
+}
+.cursor-ring span {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid color-mix(in oklab, var(--primary) 60%, transparent);
+  border-radius: 999px;
+  translate: -50% -50%;
+  transition:
+    scale 0.35s cubic-bezier(0.34, 1.6, 0.5, 1),
+    background-color 0.25s ease;
+}
+.cursor-ring[data-hover="true"] span {
+  scale: 1.5;
+  background-color: color-mix(in oklab, var(--primary) 12%, transparent);
+  border-color: var(--card);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+.cursor-ring[data-down="true"] span {
+  scale: 0.7;
+}
+
+/* Dùng translate/scale để không đụng tới animation transform của chữ. */
+.near {
+  display: inline-block;
+  translate: 0 calc(var(--near, 0) * -5px);
+  scale: calc(1 + var(--near, 0) * 0.08);
+  color: color-mix(in oklab, var(--primary) calc(var(--near, 0) * 100%), currentcolor);
+  transition:
+    translate 0.25s ease-out,
+    scale 0.25s ease-out,
+    color 0.25s ease-out;
+}
+.near-big {
+  translate: 0 calc(var(--near, 0) * -14px);
+}
+/* Cả từ thì không phóng to, để các từ không dính vào nhau. */
+.near-word {
+  scale: 1;
+}
+/* Trên nền rêu, chữ sáng lên thay vì ngả xanh. */
+.bg-primary .near {
+  color: inherit;
+  opacity: calc(0.85 + var(--near, 0) * 0.15);
+}
+
+[data-magnetic] {
+  transition:
+    translate 0.25s ease-out,
+    color 0.2s ease,
+    background-color 0.2s ease,
+    background-size 0.4s ease;
+}
