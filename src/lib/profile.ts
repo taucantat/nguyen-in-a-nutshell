@@ -42,6 +42,6 @@ export const profile = {
   ],
   contact: {
     invite: "Đội của bạn đang cần người? Mình rất muốn được trò chuyện.",
-    email: "email@example.com",
+    email: "fsafas215@gmail.com",
   },
 };
