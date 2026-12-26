@@ -8,4 +8,6 @@
 - [ ] Viết bio bằng AI Gateway (chờ nạp thêm credit; đang dùng bản soạn tạm)
 - [x] Thay email liên hệ thật
 - [x] Màn chờ khi mở trang
+- [x] Làm trang nổi bật hơn: cam đỏ, tên khổ lớn, khu dự án nền tối
+- [ ] Thêm ảnh chân dung (chờ Nguyên trả lời)
 - [ ] Thay dự án, kỹ năng và quy trình mẫu bằng thông tin thật (chờ Nguyên gửi)

@@ -86,7 +86,7 @@
   --card-foreground: oklch(0.23 0.012 70);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.42 0.055 155);
+  --primary: oklch(0.545 0.19 35);
   --primary-foreground: oklch(0.975 0.007 85);
   --secondary: oklch(0.945 0.012 82);
   --secondary-foreground: oklch(0.23 0.012 70);
@@ -98,7 +98,7 @@
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.87 0.012 80);
   --input: oklch(0.87 0.012 80);
-  --ring: oklch(0.42 0.055 155);
+  --ring: oklch(0.545 0.19 35);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -112,6 +112,21 @@
   --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
   --sidebar-border: oklch(0.929 0.013 255.508);
   --sidebar-ring: oklch(0.704 0.04 256.788);
+}
+
+/* Khối nền mực: đổi token tại chỗ để tạo nhịp tương phản giữa các phần. */
+.ink {
+  --background: oklch(0.21 0.012 60);
+  --foreground: oklch(0.965 0.01 85);
+  --card: oklch(0.26 0.014 60);
+  --card-foreground: var(--foreground);
+  --secondary: oklch(0.29 0.014 60);
+  --secondary-foreground: var(--foreground);
+  --muted-foreground: oklch(0.75 0.015 80);
+  --border: oklch(0.38 0.014 60);
+  --primary: oklch(0.7 0.17 40);
+  --primary-foreground: oklch(0.21 0.012 60);
+  color: var(--foreground);
 }
 
 .dark {
@@ -257,6 +272,9 @@
 }
 .marquee {
   animation: marquee 45s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
 }
 .ping {
   animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
@@ -603,7 +621,11 @@
 .near-word {
   scale: 1;
 }
-/* Trên nền rêu, chữ sáng lên thay vì ngả xanh. */
+/* Tên khổ lớn đã mang màu nhấn, nên khi chuột tới gần thì ngả sang màu mực. */
+.name-giant .near {
+  color: color-mix(in oklab, var(--foreground) calc(var(--near, 0) * 100%), currentcolor);
+}
+/* Trên nền màu nhấn, chữ sáng lên thay vì đổi màu. */
 .bg-primary .near {
   color: inherit;
   opacity: calc(0.85 + var(--near, 0) * 0.15);

@@ -52,18 +52,26 @@ function Section({
   id,
   number,
   label,
+  ink = false,
   children,
 }: {
   id: string;
   number: string;
   label: string;
+  ink?: boolean;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 border-t py-16 first:border-t-0 md:py-28"
+      className={cn(
+        "scroll-mt-20 py-16 md:py-28",
+        // Khối nền mực tràn hết chiều ngang dù nằm trong khung nội dung.
+        ink
+          ? "ink relative left-1/2 w-screen -translate-x-1/2 bg-background px-[max(1.5rem,calc((100vw-59rem)/2))]"
+          : "border-t first:border-t-0",
+      )}
     >
       <Reveal className="mb-10 flex items-baseline gap-4 md:mb-14">
         <span aria-hidden="true" className="font-display text-lg italic text-primary">
@@ -125,78 +133,83 @@ function Index() {
       <ScrollRail stops={stops} marks={marks} active={active} percent={percent} />
 
       <main id="dau-trang">
-        <div className="mx-auto grid max-w-5xl items-center gap-14 px-6 py-14 md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:px-10 md:py-20">
-          <div>
-            <p
-              className="rise inline-flex items-center gap-3 rounded-full border bg-card px-4 py-1.5 text-xs font-medium"
-              style={delayStyle(0)}
-            >
+        <div className="mx-auto max-w-5xl px-6 pb-14 pt-4 md:px-10 md:pb-20">
+          <div className="rise flex flex-wrap items-center justify-between gap-3" style={delayStyle(0)}>
+            <p className="inline-flex items-center gap-3 rounded-full border bg-card px-4 py-1.5 text-xs font-medium">
               <span aria-hidden="true" className="relative flex size-2">
                 <span className="loop ping absolute inset-0 rounded-full bg-primary" />
                 <span className="size-2 rounded-full bg-primary" />
               </span>
               {profile.status}
             </p>
-            <p
-              className="rise mt-8 text-xs font-medium uppercase tracking-[0.25em] text-primary"
-              style={delayStyle(120)}
-            >
+            <p className="text-xs font-medium uppercase tracking-[0.25em]">
               <NearText text={profile.headline} by="word" />
             </p>
-            <h1
-              aria-label={profile.name}
-              className="mt-4 whitespace-nowrap font-display text-8xl font-medium leading-none tracking-tight lg:text-[9rem]"
-            >
-              <span data-near-group>
-                {letters.map((letter, index) => (
-                  <span
-                    key={index}
-                    aria-hidden="true"
-                    data-near
-                    className="letter near near-big"
-                    style={delayStyle(200 + index * 80)}
-                  >
-                    {letter}
-                  </span>
-                ))}
-                <span aria-hidden="true" className="letter text-primary" style={delayStyle(800)}>
-                  .
-                </span>
-              </span>
-            </h1>
-            <p
-              className="rise mt-8 max-w-md text-lg font-light leading-relaxed text-muted-foreground"
-              style={delayStyle(600)}
-            >
-              <NearText text={profile.intro} by="word" />
-            </p>
-            <div className="rise mt-8 flex flex-wrap items-center gap-6" style={delayStyle(750)}>
-              <Button asChild size="lg" className="shine">
-                <a data-magnetic href="#lien-he">Tuyển dụng mình</a>
-              </Button>
-              <a data-magnetic href="#du-an" className="nav-link text-sm font-medium">
-                Xem dự án
-              </a>
-            </div>
           </div>
-          <div className="mx-auto w-full max-w-xs sm:max-w-sm md:max-w-none">
-            <HeroArt interactive={motion === "playing"} />
+          <h1
+            aria-label={profile.name}
+            className="name-giant mt-4 whitespace-nowrap pb-[0.12em] text-center font-display text-[clamp(4.5rem,min(26vw,34vh),18rem)] font-semibold leading-[0.95] tracking-tighter text-primary"
+          >
+            <span data-near-group>
+              {letters.map((letter, index) => (
+                <span
+                  key={index}
+                  aria-hidden="true"
+                  data-near
+                  className="letter near near-big"
+                  style={delayStyle(200 + index * 80)}
+                >
+                  {letter}
+                </span>
+              ))}
+              <span aria-hidden="true" className="letter text-foreground" style={delayStyle(800)}>
+                .
+              </span>
+            </span>
+          </h1>
+          <div className="mt-4 grid items-start gap-12 border-t-2 border-foreground pt-6 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+            <div>
+              <p
+                className="rise max-w-xl font-display text-2xl leading-snug md:text-[1.75rem]"
+                style={delayStyle(600)}
+              >
+                <NearText text={profile.intro} by="word" />
+              </p>
+              <div className="rise mt-6 flex flex-wrap items-center gap-6" style={delayStyle(750)}>
+                <Button asChild size="lg" className="shine h-12 rounded-full px-8 text-base">
+                  <a data-magnetic href="#lien-he">Tuyển dụng mình</a>
+                </Button>
+                <a data-magnetic href="#du-an" className="nav-link text-sm font-medium">
+                  Xem dự án
+                </a>
+              </div>
+            </div>
+            <div className="mx-auto w-full max-w-xs md:mr-0">
+              <HeroArt interactive={motion === "playing"} />
+            </div>
           </div>
         </div>
 
-        <div aria-hidden="true" className="overflow-hidden border-t bg-card py-5">
-          <div className="loop marquee flex w-max">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex shrink-0 items-center">
-                {marqueeItems.map((skill, index) => (
-                  <span key={index} className="flex items-center whitespace-nowrap">
-                    <span className="px-8 font-display text-3xl italic">{skill.title}</span>
-                    <span className="text-primary">✦</span>
-                  </span>
+        <div aria-hidden="true" className="overflow-hidden py-8">
+          {[
+            { tone: "bg-primary text-primary-foreground -rotate-2", direction: "" },
+            { tone: "bg-foreground text-background rotate-1 -mt-3", direction: "marquee-reverse" },
+          ].map((band) => (
+            <div key={band.tone} className={cn("relative -mx-4 py-4", band.tone)}>
+              <div className={cn("loop marquee flex w-max", band.direction)}>
+                {[0, 1].map((copy) => (
+                  <div key={copy} className="flex shrink-0 items-center">
+                    {marqueeItems.map((skill, index) => (
+                      <span key={index} className="flex items-center whitespace-nowrap">
+                        <span className="px-8 font-display text-4xl italic">{skill.title}</span>
+                        <span>✦</span>
+                      </span>
+                    ))}
+                  </div>
                 ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
 
         <div className="mx-auto max-w-5xl px-6 md:px-10">
@@ -275,7 +288,7 @@ function Index() {
             </ol>
           </Section>
 
-          <Section id="du-an" number="04" label="Dự án">
+          <Section id="du-an" number="04" label="Dự án" ink>
             <div className="grid gap-10 md:grid-cols-2 md:gap-8">
               {profile.projects.map((project, index) => (
                 <Reveal key={project.title} delay={index * 160}>
@@ -305,7 +318,7 @@ function Index() {
             </div>
           </Section>
 
-          <section id="lien-he" aria-labelledby="lien-he-title" className="scroll-mt-20 pb-16">
+          <section id="lien-he" aria-labelledby="lien-he-title" className="scroll-mt-20 py-16 md:py-24">
             <Reveal>
               <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 text-primary-foreground md:px-14 md:py-24">
                 <svg
@@ -325,7 +338,7 @@ function Index() {
                 <div className="relative">
                   <h2
                     id="lien-he-title"
-                    className="text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground/70"
+                    className="text-xs font-medium uppercase tracking-[0.2em] text-primary-foreground"
                   >
                     Tuyển dụng
                   </h2>
