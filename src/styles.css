@@ -77,6 +77,8 @@
 }
 
 :root {
+  /* Hiệu ứng mở trang chờ đến lúc màn chờ vén lên. */
+  --intro: 1.9s;
   --radius: 0.25rem;
   --background: oklch(0.975 0.007 85);
   --foreground: oklch(0.23 0.012 70);
@@ -186,17 +188,17 @@
   animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .art-in {
-  animation: art-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+  animation: art-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--intro) + 0.2s) both;
 }
 .draw {
   stroke-dasharray: 1;
-  animation: draw 2.2s cubic-bezier(0.6, 0, 0.2, 1) 0.3s both;
+  animation: draw 2.2s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--intro) + 0.3s) both;
 }
 .draw-late {
-  animation-delay: 1s;
+  animation-delay: calc(var(--intro) + 1s);
 }
 .pop-in {
-  animation: fade 0.8s ease 2.4s both;
+  animation: fade 0.8s ease calc(var(--intro) + 2.4s) both;
 }
 
 [data-reveal="hidden"] {
@@ -396,7 +398,7 @@
 
 /* Thanh điều hướng */
 .nav-shell {
-  animation: nav-drop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: nav-drop 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--intro) both;
   transition:
     max-width 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
     height 0.5s ease,
@@ -613,4 +615,89 @@
     color 0.2s ease,
     background-color 0.2s ease,
     background-size 0.4s ease;
+}
+
+/* Màn chờ: tên hiện ra, đếm đến 100 rồi hai lớp màn vén lên. */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  animation: splash-done 0s linear 2.65s forwards;
+}
+.splash-curtain {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: curtain-up 0.7s cubic-bezier(0.76, 0, 0.24, 1) var(--intro) forwards;
+}
+.splash-curtain-back {
+  animation-delay: calc(var(--intro) + 0.12s);
+}
+.splash-letter {
+  display: inline-block;
+  animation: letter-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.splash-fade {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+}
+.splash-ring {
+  stroke-dasharray: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+  animation: draw 1.7s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.splash-orbit {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: spin 7s linear infinite;
+}
+.splash-bar {
+  transform-origin: left;
+  animation: splash-bar 1.7s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+@property --splash-count {
+  syntax: "<integer>";
+  initial-value: 100;
+  inherits: false;
+}
+.splash-count {
+  animation: splash-count 1.7s cubic-bezier(0.6, 0, 0.2, 1) both;
+  counter-reset: splash var(--splash-count);
+}
+.splash-count::after {
+  content: counter(splash) "%";
+}
+
+@keyframes curtain-up {
+  to {
+    transform: translateY(-100%);
+    border-radius: 0 0 50% 50% / 0 0 12% 12%;
+  }
+}
+@keyframes splash-done {
+  to {
+    visibility: hidden;
+  }
+}
+@keyframes splash-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes splash-count {
+  from {
+    --splash-count: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --intro: 0s;
+  }
+  .splash {
+    display: none;
+  }
 }

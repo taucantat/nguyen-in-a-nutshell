@@ -6,6 +6,9 @@ import { cn } from "@/lib/utils";
 type NavLink = { id: string; label: string };
 
 const delayStyle = (ms: number) => ({ animationDelay: `${ms}ms` }) as CSSProperties;
+// Phần hiện cùng trang thì chờ màn chờ; menu mở bằng tay thì không.
+const introStyle = (ms: number) =>
+  ({ animationDelay: `calc(var(--intro) + ${ms}ms)` }) as CSSProperties;
 
 /** Chữ cuộn lên khi rê chuột: bản thứ hai chỉ để trang trí. */
 function RollText({ children }: { children: string }) {
@@ -111,7 +114,7 @@ export function SiteNav({
                   else items.current.delete(link.id);
                 }}
                 className="rise"
-                style={delayStyle(120 + index * 80)}
+                style={introStyle(120 + index * 80)}
               >
                 <a
                   data-magnetic
@@ -135,7 +138,7 @@ export function SiteNav({
             data-magnetic
             href="#lien-he"
             className="roll-trigger shine rise group flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-medium text-primary-foreground"
-            style={delayStyle(460)}
+            style={introStyle(460)}
           >
             <RollText>Liên hệ</RollText>
             <ArrowUpRight

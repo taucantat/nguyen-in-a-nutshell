@@ -10,6 +10,7 @@ import { ProjectArt } from "@/components/motion/project-art";
 import { Reveal } from "@/components/motion/reveal";
 import { ScrollRail } from "@/components/motion/scroll-rail";
 import { SiteNav } from "@/components/motion/site-nav";
+import { Splash } from "@/components/motion/splash";
 import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
@@ -44,7 +45,8 @@ const stops = [...navLinks, { id: "lien-he", label: "Liên hệ" }];
 const sectionIds = stops.map((stop) => stop.id);
 const pillarIcons = [BookOpen, PenTool, CodeXml];
 
-const delayStyle = (ms: number) => ({ animationDelay: `${ms}ms` }) as CSSProperties;
+const delayStyle = (ms: number) =>
+  ({ animationDelay: `calc(var(--intro) + ${ms}ms)` }) as CSSProperties;
 
 function Section({
   id,
@@ -117,6 +119,7 @@ function Index() {
 
   return (
     <div data-motion={motion} className="overflow-x-clip">
+      <Splash name={profile.name} caption={profile.headline} />
       <CursorEffects enabled={motion === "playing"} />
       <SiteNav name={profile.name} links={navLinks} active={active} scrolled={scrolled} />
       <ScrollRail stops={stops} marks={marks} active={active} percent={percent} />
