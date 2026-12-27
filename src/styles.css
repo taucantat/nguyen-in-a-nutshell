@@ -276,6 +276,22 @@
 .scan {
   animation: fade 0.35s ease both;
 }
+/* Màu lấy đúng từ ảnh chân dung gốc. */
+.pixel-frame {
+  background-color: #140a0b;
+}
+.dot-off {
+  fill: #24100f;
+}
+.dot-hair {
+  fill: #5a0d12;
+}
+.dot-shirt {
+  fill: #9a1218;
+}
+.dot-skin {
+  fill: #ff5a5e;
+}
 .eye-blink {
   opacity: 0;
   animation: eye-blink 4.5s steps(1) infinite;

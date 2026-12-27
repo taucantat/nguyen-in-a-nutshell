@@ -12,4 +12,6 @@
 - [x] Thêm chân dung pixel (vẽ lại từ tranh trên GitHub của Nguyên)
 - [x] Gắn link GitHub
 - [x] Đưa dự án DSVN vào mục Dự án
+- [x] Vẽ lại chân dung đúng theo ảnh Nguyên gửi, đổi chữ màn chờ
+- [x] Căn đều khoảng cách các mục phía dưới
 - [ ] Thay dự án, kỹ năng và quy trình mẫu bằng thông tin thật (chờ Nguyên gửi)

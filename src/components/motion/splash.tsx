@@ -3,7 +3,7 @@
  * và tự biến mất kể cả khi JavaScript chưa tải xong. Thời điểm vén màn khớp với
  * biến --intro trong styles.css.
  */
-export function Splash({ name, caption }: { name: string; caption: string }) {
+export function Splash({ name, lines }: { name: string; lines: string[] }) {
   const letters = Array.from(name.normalize("NFC"));
 
   return (
@@ -31,8 +31,12 @@ export function Splash({ name, caption }: { name: string; caption: string }) {
             </span>
           </p>
         </div>
-        <p className="splash-fade mt-8 px-6 text-center text-xs font-medium uppercase tracking-[0.25em] text-muted-foreground">
-          {caption}
+        <p className="splash-fade mt-8 px-6 text-center text-sm font-medium tracking-[0.2em] text-muted-foreground">
+          {lines.map((line) => (
+            <span key={line} className="block leading-relaxed">
+              {line}
+            </span>
+          ))}
         </p>
         <div className="mt-6 h-px w-40 bg-border">
           <div className="splash-bar h-full bg-primary" />

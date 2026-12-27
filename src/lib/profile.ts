@@ -3,6 +3,8 @@ export const profile = {
   name: "Nguyên",
   location: "Việt Nam",
   headline: "Học tập · Designer · Vibecoding",
+  // Hai dòng chữ trên màn chờ, giữ đúng cách Nguyên viết.
+  splash: ["KhoiNguyen profile", "Contact to me!"],
   status: "Đang tìm cơ hội việc làm",
   intro:
     "Đang học, thiết kế và dựng sản phẩm cùng AI. Mình đang tìm cơ hội để được làm việc cùng bạn.",

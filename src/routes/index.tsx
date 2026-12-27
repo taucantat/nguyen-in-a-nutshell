@@ -67,7 +67,7 @@ function Section({
       id={id}
       aria-labelledby={`${id}-title`}
       className={cn(
-        "scroll-mt-20 py-16 md:py-28",
+        "scroll-mt-20 py-16 md:py-20",
         // Khối nền mực tràn hết chiều ngang dù nằm trong khung nội dung.
         ink
           ? "ink relative left-1/2 w-screen -translate-x-1/2 bg-background px-[max(1.5rem,calc((100vw-59rem)/2))]"
@@ -128,7 +128,7 @@ function Index() {
 
   return (
     <div data-motion={motion} className="overflow-x-clip">
-      <Splash name={profile.name} caption={profile.headline} />
+      <Splash name={profile.name} lines={profile.splash} />
       <CursorEffects enabled={motion === "playing"} />
       <SiteNav name={profile.name} links={navLinks} active={active} scrolled={scrolled} />
       <ScrollRail stops={stops} marks={marks} active={active} percent={percent} />
@@ -186,7 +186,7 @@ function Index() {
               </div>
             </div>
             <figure
-              className="rise ink mx-auto w-full max-w-xs rotate-2 overflow-hidden rounded-2xl bg-background p-3 shadow-xl transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] md:mr-0"
+              className="rise ink mx-auto w-full max-w-xs rotate-2 overflow-hidden rounded-2xl pixel-frame p-3 shadow-xl transition-transform duration-500 hover:rotate-0 hover:scale-[1.03] md:mr-0"
               style={delayStyle(300)}
             >
               <PixelPortrait label={`Chân dung pixel của ${profile.name}`} />
@@ -304,8 +304,8 @@ function Index() {
           <Section id="du-an" number="04" label="Dự án" ink>
             <div className="grid gap-10 md:grid-cols-2 md:gap-8">
               {profile.projects.map((project, index) => (
-                <Reveal key={project.title} delay={index * 160}>
-                  <article className="group">
+                <Reveal key={project.title} delay={index * 160} className="h-full">
+                  <article className="group flex h-full flex-col">
                     <div className="overflow-hidden rounded-lg border transition duration-500 group-hover:-translate-y-2 group-hover:shadow-xl">
                       <ProjectArt variant={project.art} />
                     </div>
@@ -318,7 +318,7 @@ function Index() {
                     <p className="mt-3 font-light leading-relaxed text-muted-foreground">
                       {project.summary}
                     </p>
-                    <ul className="mt-5 flex flex-wrap gap-2">
+                    <ul className="mt-auto flex flex-wrap gap-2 pt-5">
                       {project.tags.map((tag) => (
                         <li key={tag} className="rounded-full border px-3 py-1 text-xs">
                           {tag}
@@ -331,7 +331,7 @@ function Index() {
             </div>
           </Section>
 
-          <section id="lien-he" aria-labelledby="lien-he-title" className="scroll-mt-20 py-16 md:py-24">
+          <section id="lien-he" aria-labelledby="lien-he-title" className="scroll-mt-20 py-16 md:py-20">
             <Reveal>
               <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 text-primary-foreground md:px-14 md:py-24">
                 <svg

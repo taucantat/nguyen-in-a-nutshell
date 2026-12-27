@@ -1,54 +1,55 @@
 import type { CSSProperties } from "react";
 
-// Chân dung chấm pixel của Nguyên, vẽ lại từng chấm từ tranh Nguyên gửi.
-// w: chấm sáng, r: chấm màu nhấn, dấu chấm: đèn tắt.
+// Chân dung chấm pixel của Nguyên, lấy đúng từng chấm từ ảnh Nguyên gửi.
+// w: da và chuỗi hạt, h: tóc và nét mặt, s: áo, dấu chấm: đèn tắt.
 const rows = [
-  ".......................................",
-  ".......................................",
-  ".......................................",
-  "...........................r...........",
-  "....................rrrrrrrr...........",
-  "...................rrrrrrrrrr..........",
-  "..................rrrrrrrrrrr..........",
-  "................rrrrrrrrrrrrrrr........",
-  "...............rrrrrrrrrrrrrrrrrrr.....",
-  "..............rrrrrrrrrrrrrrrrrrrr.....",
-  "............rrrrrrrrrrrrrrrrrrrrr......",
-  "...........rrrrrrrrrrrrrrrrrrrrrr......",
-  "..........rrrrrrrrrrrrrrrrrrrrrrrr.....",
-  "..........rrrrrrrrrrrrrrrrrrrrrrrr.....",
-  ".........rrrrrrrrrrrrrrrrrrrrrrrrrr....",
-  "........rrrrrrrrrrrrrrrrrrrrrrrrrr.....",
-  "........rrrrrrrwwrrwwwrrwwrrrrrrr......",
-  "........rrrrrrwwwrwwwwrrwwrwrrrrr......",
-  "........rrrrwwrrrrwwwwrrrrrwwrrrr......",
-  "........rrrwwwwwwwwwwwwwwwwwwrrrr......",
-  "........rrrwwwwrrwwwwwwwrrwwwrrr.......",
-  ".........wwwwwwrrwwwwwwwrrwwwwww.......",
-  "........wwwwwwwwwwwwwwwwwwwwwwww.......",
-  "........wwwwwwwwwwwrwwwwwwwwwwww.......",
-  "...........wwwwwwwwrwwwwwwwww..........",
-  "...........wwwwwwwwrrwwwwwwww..........",
-  "...........wwwwwwwwwwwwwwwwww..........",
-  "............wwwwrwwwwwwrwwww...........",
-  ".............wwwwrrrrrrwwww............",
-  "..............wwwwwwwwwwww.............",
-  "...............wwwwwwwwww..............",
-  ".............rrrrwwwwwwrrrr............",
-  ".........rrrrrrwrrrrrrrrwrrrrr.........",
-  ".......rrrrrrrrrwrrrrrrwrrrrrrrr.......",
-  ".....rrrrrrrrrrrrwrrrrwrrrrrrrrrrrr....",
-  ".....rrrrrrrrrrrrrwrrwrrrrrrrrrrrrr....",
-  "...rrrrrrrrrrrrrrrrwwrrrrrrrrrrrrrrr...",
-  "...rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr...",
-  "..rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr..",
-  "..rrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr..",
+  "........................................",
+  "........................................",
+  "..................h.........h...........",
+  ".................hhhhhhhhhhhh...........",
+  "...............hhhhhhhhhhhhhhh..........",
+  ".........hhhhhhhhhhhhhhhhhhhhh..........",
+  "..........hhhhhhhhhhhhhhhhhhhhhh........",
+  "..........hhhhhhhhhhhhhhhhhhhhhhhhh.....",
+  ".........hhhhhhhhhhhhhhhhhhhhhhhhhh.....",
+  ".........hhhhhhhhhhhhhhhhhhhhhhhhh......",
+  "........hhhhhhhhhhhhhhhhhhhhhhhhhh......",
+  "........hhhhhhhhhhhhhhhhhhhhhhhhhhh.....",
+  ".......hhhhhhhhhhhhhhhhhhhhhhhhhhhh.....",
+  ".......hhhhhhhhhhhhhhhhhhhhhhhhhhhhh....",
+  "........hhhhhhhhhhhhhhhhhhhhhhhhhhh.....",
+  "........hhhhhwhhwwhhwwwhhwwhhhhhhhh.....",
+  "........hhhhhwhwwwhwwwwhhwwhwhhhhh......",
+  "........hhhhhwwhhhhwwwwhhhhhwwhhhh......",
+  ".........hhhwwwwwwwwwwwwwwwwwwhhh.......",
+  ".........hhhwwwwhhwwwwwwwhhwwwhhh.......",
+  ".........wwwwwwwhhwwwwwwwhhwwwwww.......",
+  ".........wwwwwwwwwwwwwwwwwwwwwwww.......",
+  ".........wwwwwwwwwwwswwwwwwwwwwww.......",
+  "............wwwwwwwwswwwwwwwww..........",
+  "............wwwwwwwwsswwwwwwww..........",
+  "............wwwwwwwwwwwwwwwwww..........",
+  ".............wwwwhwwwwwwhwwww...........",
+  "..............wwwwhhhhhhwwww............",
+  "...............wwwwwwwwwwww.............",
+  "................wwwwwwwwww..............",
+  "..............sssswwwwwwssss............",
+  "...........ssssswsssssssswsssss.........",
+  ".........sssssssswsssssswssssssss.......",
+  "......sssssssssssswsssswssssssssssss....",
+  "......ssssssssssssswsswsssssssssssss....",
+  ".....ssssssssssssssswwsssssssssssssss...",
+  ".....ssssssssssssssssssssssssssssssss...",
+  "....ssssssssssssssssssssssssssssssssss..",
+  "....ssssssssssssssssssssssssssssssssss..",
+  "...ssssssssssssssssssssssssssssssssssss.",
 ];
 
 const tones = [
-  { key: ".", className: "fill-border opacity-50" },
-  { key: "r", className: "fill-primary" },
-  { key: "w", className: "fill-foreground" },
+  { key: ".", className: "dot-off" },
+  { key: "h", className: "dot-hair" },
+  { key: "s", className: "dot-shirt" },
+  { key: "w", className: "dot-skin" },
 ] as const;
 
 /** Một đường vẽ cho tất cả chấm cùng màu trên một hàng. */
@@ -59,7 +60,7 @@ const dots = (row: string, y: number, key: string) =>
 
 export function PixelPortrait({ label }: { label: string }) {
   return (
-    <svg viewBox="0 0 39 40" role="img" aria-label={label} className="block h-auto w-full">
+    <svg viewBox="0 0 40 40" role="img" aria-label={label} className="block h-auto w-full">
       {/* Sáng dần từng hàng, như bảng đèn LED đang quét. */}
       {rows.map((row, y) => (
         <g
@@ -73,8 +74,8 @@ export function PixelPortrait({ label }: { label: string }) {
         </g>
       ))}
       {/* Chớp mắt: che hàng trên của hai mắt trong tích tắc. */}
-      <g className="loop eye-blink fill-foreground">
-        <path d="M15.09 20.09h1.82v.82h-1.82zM24.09 20.09h1.82v.82h-1.82z" />
+      <g className="loop eye-blink dot-skin">
+        <path d="M15.09 19.09h1.82v.82h-1.82zM24.09 19.09h1.82v.82h-1.82z" />
       </g>
     </svg>
   );
